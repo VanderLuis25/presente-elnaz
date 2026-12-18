@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>یک سورپرایز ویژه 💕</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Poppins:wght@300;400;500&family=Vazirmatn:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--vinho:#5a0f2e;--rosa:#ff6b9d;--ouro:#e8c26a;--branco:#fff8f3}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;font-family:'Vazirmatn','Poppins',sans-serif;color:var(--branco);background:#2a0716}
+.tela{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;opacity:0;visibility:hidden;transition:opacity 1.2s ease,visibility 1.2s;z-index:2}
+.tela.ativa{opacity:1;visibility:visible}
+#entrada,#final{background:radial-gradient(ellipse at 50% 20%,#a3274f 0%,#5a0f2e 55%,#26050f 100%)}
+h1,h2{font-family:'Vazirmatn',sans-serif;font-weight:700}
+#entrada h1{font-size:clamp(1.9rem,8vw,3.2rem);line-height:1.2;margin-bottom:28px;text-shadow:0 0 30px rgba(232,194,106,.5)}
+.campo{width:min(340px,100%);margin-bottom:14px}
+.campo input{width:100%;padding:14px 18px;border-radius:30px;border:1.5px solid rgba(232,194,106,.6);background:rgba(255,255,255,.1);color:#fff;font:400 1rem 'Vazirmatn',sans-serif;outline:none;text-align:center;transition:.3s}
+.campo input::placeholder{color:rgba(255,255,255,.6)}
+.campo input:focus{border-color:var(--ouro);box-shadow:0 0 18px rgba(232,194,106,.5)}
+button{font:500 1.05rem 'Vazirmatn',sans-serif;padding:14px 38px;border:none;border-radius:30px;cursor:pointer;color:var(--vinho);background:linear-gradient(135deg,#f6dc94,#e8c26a);box-shadow:0 6px 24px rgba(232,194,106,.4);transition:.3s;margin-top:10px}
+button:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}
+button:not(:disabled):hover{transform:scale(1.05)}
+#musicControls{position:fixed;top:max(16px,env(safe-area-inset-top));left:16px;z-index:8;display:flex;gap:10px;opacity:0;visibility:hidden;transition:opacity .3s ease,visibility .3s}
+#musicControls.visivel{opacity:1;visibility:visible}
+#musicControls button{margin:0;padding:8px 18px;font-size:.95rem}
+#musicControls button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+/* Carrossel */
+#carrossel{background:#1a030b;padding:0}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.5s ease}
+.slide.on{opacity:1}
+.slide .fundo{position:absolute;inset:-20px;background-size:cover;background-position:center;filter:blur(28px) brightness(.5)}
+.slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1);transition:transform 9s ease-out}
+.slide.on img{transform:scale(1.08)}
+.slide::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(60,5,25,.85) 0%,rgba(60,5,25,0) 45%,rgba(60,5,25,.35) 100%)}
+@media (min-width:768px){
+  .slide img{inset:50% auto auto 50%;width:auto;height:auto;max-width:80vw;max-height:80vh;object-fit:contain;transform:translate(-50%,-50%) scale(1)}
+  .slide.on img{transform:translate(-50%,-50%) scale(1.04)}
+}
+#legenda{position:absolute;left:0;right:0;bottom:12%;padding:0 26px;z-index:5;font:500 clamp(1.4rem,6vw,2.4rem)/1.5 'Vazirmatn',sans-serif;text-shadow:0 2px 18px #000;opacity:0;transition:opacity 1s}
+#legenda.on{opacity:1}
+/* Final */
+.moldura{width:min(300px,72vw);aspect-ratio:3/4;padding:8px;border-radius:150px 150px 18px 18px;background:linear-gradient(135deg,#f6dc94,#b8892e,#f6dc94);box-shadow:0 0 50px rgba(232,194,106,.55);margin-bottom:24px}
+.moldura img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;border-radius:142px 142px 12px 12px;display:block}
+#final h2{font-size:clamp(1.7rem,7vw,2.8rem);line-height:1.25;text-shadow:0 0 28px rgba(232,194,106,.6)}
+#final p{margin-top:10px;font-weight:300;opacity:.9}
+#coracoes{position:fixed;inset:0;pointer-events:none;z-index:10;overflow:hidden}
+.c{position:absolute;bottom:-40px;animation:sobe linear forwards;will-change:transform}
+@keyframes sobe{to{transform:translate(var(--dx),-115vh) rotate(var(--r));opacity:0}}
+@media (prefers-reduced-motion:reduce){.slide img{transition:none}}
+</style>
+</head>
+<body>
+<div id="coracoes"></div>
+<div id="musicControls" role="group" aria-label="کنترل موسیقی">
+  <button id="audioPlay" type="button">▶ پخش</button>
+  <button id="audioPause" type="button" disabled>⏸ مکث</button>
+</div>
+
+<!-- ETAPA 1: ENTRADA -->
+<section id="entrada" class="tela ativa">
+  <h1>یک سورپرایز ویژه برای تو 💕</h1>
+  <div class="campo"><input id="nomeEla" placeholder="نام خود را وارد کنید" autocomplete="off"></div>
+  <div class="campo"><input id="nomeEle" placeholder="نام همسرتان را وارد کنید" autocomplete="off"></div>
+  <button id="comecar" disabled>شروع ❤️</button>
+</section>
+
+<!-- ETAPA 2: CARROSSEL -->
+<section id="carrossel" class="tela"><div id="slides"></div><div id="legenda"></div></section>
+
+<!-- ETAPA 3: FINAL -->
+<section id="final" class="tela">
+  <div class="moldura"><img id="fotoFinal" alt="عکس"></div>
+  <h2 id="msgFinal"></h2>
+  <p id="assinatura"></p>
+  <button id="reviver">مرور دوباره خاطرات 💞</button>
+</section>
+
+<!-- 🎵 MÚSICA: troque "parabens.mp3" pela sua música (mesma pasta do index.html) -->
+<audio id="musica" src="parabens.mp3" preload="auto"></audio>
+
+<script>
+/* ============ CONFIGURAÇÕES (edite aqui) ============ */
+// 📸 FOTOS: substitua os arquivos foto1.jpg ... foto9.jpg na mesma pasta (ou mude a ordem/lista abaixo).
+// pos = enquadramento vertical do rosto (0% topo, 100% base)
+const FOTOS = [
+  {src:'foto3.jpg',pos:'50% 25%'},
+  {src:'foto4.jpg',pos:'50% 25%'},
+  {src:'foto5.jpg',pos:'50% 25%'},
+  {src:'foto6.jpg',pos:'50% 25%'},
+  {src:'foto7.jpg',pos:'50% 25%'},
+  {src:'foto8.jpg',pos:'50% 35%'},
+  {src:'foto9.jpg',pos:'50% 30%'},
+  {src:'foto2.jpg',pos:'50% 20%'},
+  {src:'foto1.jpg',pos:'50% 38%'}
+];
+const FOTO_FINAL = 'foto4.jpg';      // 🖼️ foto em destaque na tela final
+const SEGUNDOS_POR_FOTO = 6.5;       // ⏱️ tempo de cada foto (9 fotos × 6,5s ≈ 59s)
+const VOLUME_FINAL = 0.35;           // 🔉 volume da música na tela final (0 a 1)
+
+// 💬 LEGENDAS: use {ela} e {ele}. Uma legenda para cada foto (se faltar, repete do início).
+const LEGENDAS = [
+  'تولدت مبارک، {ela}، عشق من 💕',
+  '{ela}، تو زیباترین زن دنیایی ✨',
+  'باهوش، قوی و فوق‌العاده‌ای — این تویی 🌹',
+  'هر روز کنار تو یک هدیه است 🎁',
+  'لبخندت زندگی‌ام را روشن می‌کند ☀️',
+  'با تو، حتی لحظه‌های ساده هم خاص می‌شوند 💖',
+  'ممنون که خانه و آرامش منی، {ela} 🏡',
+  'حتی از راه دور هم همیشه در قلب منی 💞',
+  'بیشتر از آنچه کلمات بتوانند بگویند دوستت دارم ❤️'
+];
+/* ===================================================== */
+
+const $ = id => document.getElementById(id);
+const musica = $('musica');
+let nomeEla='', nomeEle='', timers=[], fluxo=null;
+
+// Habilita o botão só com os dois campos preenchidos
+function validar(){ $('comecar').disabled = !($('nomeEla').value.trim() && $('nomeEle').value.trim()); }
+$('nomeEla').oninput = $('nomeEle').oninput = validar;
+
+function mostrar(id){
+  document.querySelectorAll('.tela').forEach(t=>t.classList.toggle('ativa',t.id===id));
+  $('musicControls').classList.toggle('visivel',id==='carrossel'||id==='final');
+}
+
+function atualizarControles(){
+  $('audioPlay').disabled=!musica.paused;
+  $('audioPause').disabled=musica.paused;
+}
+
+function reproduzirMusica(){
+  musica.play().catch(error=>console.error('پخش موسیقی ناموفق بود:',error));
+}
+musica.addEventListener('play',atualizarControles);
+musica.addEventListener('pause',atualizarControles);
+musica.addEventListener('ended',atualizarControles);
+$('audioPlay').onclick=reproduzirMusica;
+$('audioPause').onclick=()=>musica.pause();
+
+// Corações flutuantes
+const EMOJIS=['❤️','💕','💖','💗','💘','🌹'];
+function coracao(){
+  const e=document.createElement('span'); e.className='c';
+  e.textContent=EMOJIS[Math.random()*EMOJIS.length|0];
+  e.style.left=Math.random()*100+'vw';
+  e.style.fontSize=(14+Math.random()*28)+'px';
+  e.style.opacity=.5+Math.random()*.5;
+  e.style.setProperty('--dx',(Math.random()*120-60)+'px');
+  e.style.setProperty('--r',(Math.random()*60-30)+'deg');
+  e.style.animationDuration=(6+Math.random()*6)+'s';
+  $('coracoes').appendChild(e); setTimeout(()=>e.remove(),12500);
+}
+let fluxoCoracoes=setInterval(coracao,450);
+function explosao(){ for(let i=0;i<45;i++) setTimeout(coracao,i*35); }
+
+// Monta os slides
+FOTOS.forEach(f=>{
+  const s=document.createElement('div'); s.className='slide';
+  s.innerHTML=`<div class="fundo" style="background-image:url(${f.src})"></div><img src="${f.src}" style="object-position:${f.pos}" alt="">`;
+  $('slides').appendChild(s);
+});
+
+function limpar(){ timers.forEach(clearTimeout); timers=[]; }
+
+function iniciarCarrossel(){
+  limpar(); mostrar('carrossel');
+  musica.loop=false; musica.currentTime=0; musica.volume=1; reproduzirMusica();
+  const slides=document.querySelectorAll('.slide'), leg=$('legenda');
+  slides.forEach(s=>s.classList.remove('on'));
+  FOTOS.forEach((_,i)=>{
+    timers.push(setTimeout(()=>{
+      slides.forEach((s,j)=>s.classList.toggle('on',i===j));
+      leg.classList.remove('on');
+      setTimeout(()=>{
+        leg.textContent=LEGENDAS[i%LEGENDAS.length].replaceAll('{ela}',nomeEla).replaceAll('{ele}',nomeEle);
+        leg.classList.add('on');
+      },700);
+    },i*SEGUNDOS_POR_FOTO*1000));
+  });
+  timers.push(setTimeout(telaFinal,FOTOS.length*SEGUNDOS_POR_FOTO*1000));
+}
+
+function telaFinal(){
+  $('fotoFinal').src=FOTO_FINAL;
+  $('msgFinal').textContent=`تولدت مبارک، ${nomeEla}، عشق من! ❤️`;
+  $('assinatura').textContent=`با تمام عشقم، ${nomeEle} 💍`;
+  mostrar('final'); explosao();
+  // Música: segue em loop com volume suave
+  musica.loop=true; musica.volume=VOLUME_FINAL;
+  clearInterval(fluxoCoracoes); fluxoCoracoes=setInterval(coracao,250);
+}
+
+$('comecar').onclick=()=>{
+  nomeEla=$('nomeEla').value.trim(); nomeEle=$('nomeEle').value.trim();
+  iniciarCarrossel(); // a entrada some com fade e a música começa junto com o carrossel (dentro do clique, liberado pelo navegador)
+};
+$('reviver').onclick=()=>{ clearInterval(fluxoCoracoes); fluxoCoracoes=setInterval(coracao,450); iniciarCarrossel(); };
+</script>
+</body>
+</html>
